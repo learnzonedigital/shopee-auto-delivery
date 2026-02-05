@@ -1,0 +1,7 @@
+item_id,variation_id,book_sku,book_title,variant,file_url
+123456789,111111111,EBOOK-001,My First Book,PDF,https://drive.google.com/file/d/abc123/view
+123456789,222222222,EBOOK-001,My First Book,EPUB,https://drive.google.com/file/d/def456/view
+123456789,333333333,EBOOK-001,My First Book,AUDIOBOOK,https://drive.google.com/file/d/ghi789/view
+987654321,444444444,EBOOK-002,My Second Book,PDF,https://drive.google.com/file/d/jkl012/view
+987654321,555555555,EBOOK-002,My Second Book,EPUB,https://drive.google.com/file/d/mno345/view
+987654321,666666666,EBOOK-002,My Second Book,AUDIOBOOK,https://drive.google.com/file/d/pqr678/view

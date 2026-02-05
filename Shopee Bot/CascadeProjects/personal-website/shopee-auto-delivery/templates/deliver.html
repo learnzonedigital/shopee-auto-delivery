@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Deliver My Ebook - Shopee Auto Delivery{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📬 Enter Your Details</h2>
+    
+    <form method="POST" action="{{ url_for('deliver') }}" id="deliveryForm">
+        <div class="form-group">
+            <label for="order_id">Shopee Order ID</label>
+            <input 
+                type="text" 
+                id="order_id" 
+                name="order_id" 
+                placeholder="e.g., 240101ABCD1234"
+                required
+                autocomplete="off"
+            >
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Your Email Address</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="e.g., your.email@gmail.com"
+                required
+                autocomplete="email"
+            >
+        </div>
+        
+        <div class="warning-box">
+            <strong>⚠️ One-Time Delivery:</strong> 
+            You will only receive the ebook ONCE per order. Double-check your email address before submitting.
+        </div>
+        
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+            <span id="btnText">Send My Ebook</span>
+            <span id="btnLoading" style="display: none;">Processing...</span>
+        </button>
+    </form>
+</div>
+
+<div class="card" style="background: #fafafa;">
+    <h2 style="font-size: 1rem; color: #666;">💡 Where to Find Your Order ID</h2>
+    <p style="color: #888; font-size: 0.9rem; line-height: 1.6;">
+        Open the Shopee app → Me → My Purchases → Select your order → 
+        Copy the Order ID from the order details page.
+    </p>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Prevent double-click / spam submit
+    document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+        var btn = document.getElementById('submitBtn');
+        var btnText = document.getElementById('btnText');
+        var btnLoading = document.getElementById('btnLoading');
+        
+        // Disable button immediately
+        btn.disabled = true;
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'inline';
+        
+        // Re-enable after 35 seconds (slightly longer than server lock)
+        setTimeout(function() {
+            btn.disabled = false;
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
+        }, 35000);
+    });
+    
+    // Basic client-side email validation
+    document.getElementById('email').addEventListener('blur', function() {
+        var email = this.value.trim();
+        var isValid = email.includes('@') && email.split('@')[1] && email.split('@')[1].includes('.');
+        
+        if (email && !isValid) {
+            this.style.borderColor = '#f44336';
+        } else {
+            this.style.borderColor = '#e0e0e0';
+        }
+    });
+</script>
+{% endblock %}

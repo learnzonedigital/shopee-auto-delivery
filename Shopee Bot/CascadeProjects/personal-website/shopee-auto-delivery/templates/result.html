@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{% if success %}Success{% else %}Error{% endif %} - Shopee Auto Delivery{% endblock %}
+
+{% block content %}
+{% if success %}
+<div class="card">
+    <div class="success-box">
+        <div class="icon">✅</div>
+        <h3>Delivery Successful!</h3>
+        <p>{{ message }}</p>
+    </div>
+    
+    <div style="margin-top: 25px; padding: 20px; background: #f5f5f5; border-radius: 10px;">
+        <h4 style="color: #333; margin-bottom: 10px;">📧 What's Next?</h4>
+        <ul style="color: #666; line-height: 1.8; padding-left: 20px;">
+            <li>Check your email inbox for the download link</li>
+            <li>Also check your <strong>spam/junk</strong> folder</li>
+            <li>Download and save your ebook file</li>
+            <li>Contact us via Shopee Chat if you don't receive it within 10 minutes</li>
+        </ul>
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <div class="error-box">
+        <div class="icon">❌</div>
+        <h3>Unable to Process</h3>
+        <p>{{ message }}</p>
+    </div>
+    
+    <div style="margin-top: 25px;">
+        <a href="{{ url_for('deliver') }}" class="btn btn-primary">
+            ← Try Again
+        </a>
+    </div>
+</div>
+{% endif %}
+
+<div class="card" style="background: #fafafa; text-align: center;">
+    <a href="{{ url_for('home') }}" style="color: #ee4d2d; text-decoration: none; font-weight: 500;">
+        ← Back to Home
+    </a>
+</div>
+{% endblock %}
